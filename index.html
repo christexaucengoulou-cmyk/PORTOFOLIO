@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christ Exaucé NGOULOU — Portfolio</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --main:#20d3c2;
+      --main2:#00bfa6;
+      --dark:#0b1220;
+      --muted:#6b7280;
+      --bg:#ffffff;
+      --stroke: rgba(15,23,42,.10);
+      --radius: 22px;
+      --shadow: 0 18px 60px rgba(0,0,0,.08);
+    }
+
+    *{ box-sizing: border-box; }
+    html{ scroll-behavior: smooth; }
+
+    body{
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      margin: 0;
+    }
+
+    a{ text-decoration: none; }
+    img, video{ max-width: 100%; }
+
+    /* NAV */
+    .navx{
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--stroke);
+    }
+
+    .nav-inner{
+      max-width: 1100px;
+      margin: auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      font-weight: 950;
+      letter-spacing: -.5px;
+      font-size: 20px;
+      color: var(--dark);
+    }
+
+    .logoMark{
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--main), var(--main2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: #fff;
+      font-weight: 950;
+      box-shadow: 0 14px 35px rgba(0,0,0,.10);
+    }
+
+    .nav-right{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+    }
+
+    .btnTalk{
+      background: linear-gradient(135deg, var(--main), var(--main2));
+      border: none;
+      color: #fff;
+      font-weight: 900;
+      padding: 12px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 14px 35px rgba(32,211,194,.25);
+      transition: transform .18s ease;
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+    }
+    .btnTalk:hover{ transform: translateY(-2px); }
+
+    .btnSoft{
+      background: #fff;
+      border: 1px solid var(--stroke);
+      color: var(--dark);
+      font-weight: 900;
+      padding: 12px 16px;
+      border-radius: 999px;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      transition: transform .18s ease;
+    }
+    .btnSoft:hover{ transform: translateY(-2px); }
+
+    .menuBtn{
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      border: 1px solid var(--stroke);
+      background: #fff;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size: 18px;
+      transition: transform .18s ease;
+    }
+    .menuBtn:hover{ transform: translateY(-2px); }
+
+    /* Menu Mobile */
+    .mobileMenu{
+      display:none;
+      border-top: 1px solid var(--stroke);
+      padding: 12px 16px 18px 16px;
+      background: rgba(255,255,255,.92);
+    }
+    .mobileMenu a{
+      display:block;
+      padding: 10px 0;
+      color: var(--dark);
+      font-weight: 900;
+    }
+
+    /* HERO */
+    .hero{
+      max-width: 1100px;
+      margin: auto;
+      padding: 28px 16px 10px 16px;
+    }
+
+    .heroTop{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    /* PHOTO COLLAGE */
+    .photoWrap{
+      width: 100%;
+      max-width: 520px;
+      margin: auto;
+      position: relative;
+      padding: 10px;
+    }
+
+    .photoMain{
+      width: 100%;
+      border-radius: 26px;
+      overflow:hidden;
+      border: 1px solid var(--stroke);
+      box-shadow: 0 30px 90px rgba(0,0,0,.15);
+      background: #fff;
+      transform: rotate(-1deg);
+    }
+
+    .photoMain img{
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display:block;
+    }
+
+    .photoSmall{
+      position:absolute;
+      right: 18px;
+      bottom: -18px;
+      width: 46%;
+      border-radius: 22px;
+      overflow:hidden;
+      border: 1px solid var(--stroke);
+      box-shadow: 0 22px 60px rgba(0,0,0,.15);
+      background: #fff;
+      transform: rotate(2deg);
+    }
+
+    .photoSmall img{
+      width:100%;
+      height: 170px;
+      object-fit: cover;
+      display:block;
+    }
+
+    /* SOCIALS */
+    .socials{
+      margin-top: 18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap: 18px;
+      color: var(--dark);
+      opacity: .9;
+      flex-wrap: wrap;
+    }
+
+    .socials span{
+      font-family: Georgia, serif;
+      font-size: 22px;
+      margin-right: 6px;
+    }
+
+    .socials a{
+      color: var(--dark);
+      font-size: 20px;
+      opacity: .85;
+      transition: transform .18s ease, opacity .18s ease;
+    }
+    .socials a:hover{
+      opacity: 1;
+      transform: translateY(-2px);
+      color: var(--main2);
+    }
+
+    /* TEXT */
+    .heroText{
+      padding: 10px 0 18px 0;
+      text-align: left;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .hello{
+      font-family: Georgia, serif;
+      font-weight: 800;
+      font-size: 54px;
+      letter-spacing: -1px;
+      line-height: 1.05;
+      margin: 20px 0 0 0;
+    }
+
+    .hello .name{ color: #2b1b55; }
+
+    .desc{
+      margin-top: 14px;
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 16px;
+      max-width: 70ch;
+    }
+
+    /* Sections */
+    section{
+      max-width: 1100px;
+      margin: auto;
+      padding: 55px 16px;
+    }
+
+    .title{
+      font-size: 30px;
+      font-weight: 950;
+      margin: 0 0 10px 0;
+      letter-spacing: -1px;
+    }
+
+    .sub{
+      color: var(--muted);
+      margin: 0 0 18px 0;
+      line-height: 1.8;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 16px;
+    }
+
+    .card{
+      background: #fff;
+      border: 1px solid var(--stroke);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3{
+      margin: 0 0 6px 0;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .card p{
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    /* Portfolio Cards */
+    .projectCard{
+      overflow:hidden;
+      padding: 0;
+      transition: transform .18s ease;
+    }
+    .projectCard:hover{ transform: translateY(-4px); }
+
+    .pimg{
+      width: 100%;
+      height: 220px;
+      background: #f3f4f6;
+      overflow:hidden;
+      border-bottom: 1px solid var(--stroke);
+    }
+
+    .pimg img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+      transition: transform .35s ease;
+    }
+
+    .pimg video{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    .projectCard:hover .pimg img{
+      transform: scale(1.06);
+    }
+
+    .pbody{
+      padding: 16px 18px 18px 18px;
+    }
+
+    .tags{
+      display:flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .tag{
+      font-size: 12px;
+      font-weight: 900;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.9);
+      color: var(--dark);
+    }
+
+    .pActions{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* CV */
+    .cvBox{
+      border-radius: 26px;
+      border: 1px solid var(--stroke);
+      background: linear-gradient(135deg, rgba(32,211,194,.12), rgba(59,130,246,.08));
+      padding: 20px;
+      display:flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items:center;
+      justify-content: space-between;
+    }
+
+    .cvBox h3{
+      margin: 0;
+      font-weight: 950;
+      letter-spacing: -0.5px;
+    }
+
+    .cvBox p{
+      margin: 6px 0 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .cvBtns{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Contact */
+    .contactGrid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .contactLink{
+      color: var(--dark);
+      font-weight: 900;
+    }
+
+    .contactLink:hover{ color: var(--main2); }
+
+    /* WhatsApp Floating Button */
+    .whatsappFloat{
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 9999;
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      background: #25D366;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 18px 55px rgba(0,0,0,.22);
+      transition: transform .18s ease;
+    }
+
+    .whatsappFloat i{
+      color: #fff;
+      font-size: 28px;
+    }
+
+    .whatsappFloat:hover{
+      transform: translateY(-3px);
+    }
+
+    /* Responsive */
+    @media(min-width: 900px){
+      .heroTop{
+        grid-template-columns: 1fr 1fr;
+        align-items:center;
+      }
+      .photoWrap{ margin: 0; }
+      .photoMain img{ height: 360px; }
+      .photoSmall img{ height: 190px; }
+      .hello{ font-size: 64px; }
+      .grid{ grid-template-columns: repeat(3, 1fr); }
+      .contactGrid{ grid-template-columns: repeat(3, 1fr); }
+    }
+
+    footer{
+      border-top: 1px solid var(--stroke);
+      padding: 24px 16px;
+      text-align:center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- WhatsApp Floating Button -->
+<a class="whatsappFloat"
+   href="https://wa.me/24265511047?text=Bonjour%20Christ%2C%20je%20viens%20de%20voir%20ton%20portfolio%20et%20j%27aimerais%20discuter%20avec%20toi."
+   target="_blank"
+   title="Discuter sur WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- NAV -->
+<nav class="navx">
+  <div class="nav-inner">
+    <a class="brand" href="#home">
+      <div class="logoMark">C</div>
+      <div>Christ</div>
+    </a>
+
+    <div class="nav-right">
+      <a class="btnTalk" href="#contact"><i class="fa-solid fa-comments"></i> Discutons</a>
+      <button class="menuBtn" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars-staggered"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobileMenu" id="mobileMenu">
+    <a href="#about" onclick="toggleMenu()">À propos</a>
+    <a href="#skills" onclick="toggleMenu()">Compétences</a>
+    <a href="#portfolio" onclick="toggleMenu()">Portfolio</a>
+    <a href="#cv" onclick="toggleMenu()">CV</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="heroTop">
+
+    <!-- PHOTO -->
+    <div>
+      <div class="photoWrap">
+        <div class="photoMain">
+          <img src="me.jpeg" alt="Photo Christ">
+        </div>
+
+        <div class="photoSmall">
+          <img src="me.jpeg" alt="Photo Christ 2">
+        </div>
+      </div>
+
+      <div class="socials">
+        <span>Suivez-moi</span>
+
+        <!-- Mets tes vrais liens ici -->
+        <a href="#" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://wa.me/24265511047" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <!-- TEXTE -->
+    <div class="heroText">
+      <h1 class="hello">
+        Bonjour, je suis <br>
+        <span class="name">Christ Exaucé NGOULOU</span>, <br>
+        un étudiant en <span>Génie Logiciel & Réseau</span>.
+      </h1>
+
+      <p class="desc">
+        Étudiant en 3e année à l’EAD (Brazzaville). Passionné par les nouvelles technologies,
+        je développe mes compétences en développement web, réseau, base de données, virtualisation
+        et design graphique.
+      </p>
+
+      <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btnTalk" href="#portfolio"><i class="fa-solid fa-folder-open"></i> Mes projets</a>
+        <a class="btnSoft" href="#cv"><i class="fa-solid fa-file-arrow-down"></i> Voir mon CV</a>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="title">À propos</h2>
+  <p class="sub">
+    Je suis détenteur d’un Bac D et étudiant en Licence 3 professionnelle en Génie Logiciel
+    & Administration Réseau à l’EAD. Curieux, rigoureux, autonome et créatif, je cherche à contribuer
+    à des projets innovants.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>🎯 Objectif</h3>
+      <p>Renforcer mes compétences et participer à des projets professionnels.</p>
+    </div>
+    <div class="card">
+      <h3>🤝 Travail en équipe</h3>
+      <p>Très bon relationnel et esprit d’équipe.</p>
+    </div>
+    <div class="card">
+      <h3>⚡ Apprentissage rapide</h3>
+      <p>Capacité à apprendre vite et à m’adapter aux outils.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="title">Compétences</h2>
+  <p class="sub">Une sélection (les détails complets sont disponibles dans le CV).</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>💻 Développement</h3>
+      <p>HTML, CSS, notions Python, Visual Studio Code.</p>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">Python</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🌐 Réseau</h3>
+      <p>Packet Tracer, VLAN, notions de routage.</p>
+      <div class="tags">
+        <span class="tag">Cisco</span>
+        <span class="tag">VLAN</span>
+        <span class="tag">Réseau</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🗄️ Base de données</h3>
+      <p>MySQL, SQL.</p>
+      <div class="tags">
+        <span class="tag">MySQL</span>
+        <span class="tag">SQL</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🧩 Virtualisation</h3>
+      <p>VMware, VirtualBox.</p>
+      <div class="tags">
+        <span class="tag">VMware</span>
+        <span class="tag">VirtualBox</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🎨 Design</h3>
+      <p>Photoshop, Illustrator, Canva.</p>
+      <div class="tags">
+        <span class="tag">Photoshop</span>
+        <span class="tag">Illustrator</span>
+        <span class="tag">Canva</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🧾 Bureautique</h3>
+      <p>Word, Excel.</p>
+      <div class="tags">
+        <span class="tag">Word</span>
+        <span class="tag">Excel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <h2 class="title">Portfolio</h2>
+  <p class="sub">
+    Mes projets récents.  
+    Tu peux remplacer les liens “Voir” plus tard.
+  </p>
+
+  <div class="grid">
+
+    <!-- PROJET 1 -->
+    <div class="card projectCard">
+      <div class="pimg">
+        <img src="p1.jpeg" alt="Projet 1">
+      </div>
+      <div class="pbody">
+        <h3>Projet 1 — Portfolio Web</h3>
+        <p>Site vitrine responsive (HTML/CSS) avec design moderne.</p>
+
+        <div class="tags">
+          <span class="tag">Web</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+        </div>
+
+        <div class="pActions">
+          <a class="btnTalk" href="p1.jpeg" target="_blank">
+            <i class="fa-solid fa-eye"></i> Voir
+          </a>
+          <a class="btnSoft" href="#" target="_blank">
+            <i class="fa-brands fa-github"></i> Code
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJET 2 -->
+    <div class="card projectCard">
+      <div class="pimg">
+        <img src="p2.jpeg" alt="Projet 2">
+      </div>
+      <div class="pbody">
+        <h3>Projet 2 — Design graphique</h3>
+        <p>Création d'affiches, logos et flyers pour une entreprise fictive.</p>
+
+        <div class="tags">
+          <span class="tag">Affiches</span>
+          <span class="tag">Logos</span>
+          <span class="tag">Flyers</span>
+        </div>
+
+        <div class="pActions">
+          <a class="btnTalk" href="p2.jpeg" target="_blank">
+            <i class="fa-solid fa-eye"></i> Voir
+          </a>
+          <a class="btnSoft" href="#" target="_blank">
+            <i class="fa-brands fa-github"></i> Code
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJET 3 VIDEO -->
+    <div class="card projectCard">
+      <div class="pimg">
+        <video src="video1.mp4" autoplay muted loop playsinline></video>
+      </div>
+      <div class="pbody">
+        <h3>Projet 3 — Vidéo extrait d'une simulation reseau</h3>
+        <p>VLAN + organisation réseau sur Cisco Packet Tracer.</p>
+
+        <div class="tags">
+          <span class="tag">Reseau</span>
+          <span class="tag">Cisco</span>
+          <span class="tag">VLAN</span>
+        </div>
+
+        <div class="pActions">
+          <a class="btnTalk" href="video1.mp4" target="_blank">
+            <i class="fa-solid fa-play"></i> Voir
+          </a>
+          <a class="btnSoft" href="#" target="_blank">
+            <i class="fa-brands fa-github"></i> Code
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CV -->
+<section id="cv">
+  <div class="cvBox">
+    <div>
+      <h3>📄 Télécharger mon CV</h3>
+      <p>
+        Pour voir toutes mes expériences, formations et détails,
+        consultez mon CV PDF.
+      </p>
+    </div>
+
+    <div class="cvBtns">
+      <a class="btnTalk" href="./CV_Christ_Ngoulou.pdf" target="_blank">
+        <i class="fa-solid fa-eye"></i> Voir le CV
+      </a>
+      <a class="btnSoft" href="./CV_Christ_Ngoulou.pdf" target="_blank">
+        <i class="fa-solid fa-download"></i> Télécharger
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="title">Contact</h2>
+  <p class="sub">Tu peux me contacter rapidement.</p>
+
+  <div class="contactGrid">
+
+    <div class="card">
+      <h3>📧 Email</h3>
+      <p>
+        <a class="contactLink" href="mailto:christexaucengoulou@gm.com">
+          christexaucengoulou@gm.com
+        </a>
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>📱 Téléphone</h3>
+      <p class="contactLink">+242 06-551-10-47</p>
+    </div>
+
+    <div class="card">
+      <h3>💬 WhatsApp</h3>
+      <p>
+        <a class="contactLink"
+           href="https://wa.me/24265511047?text=Bonjour%20Christ%2C%20je%20viens%20de%20voir%20ton%20portfolio%20et%20j%27aimerais%20discuter%20avec%20toi."
+           target="_blank">
+          Me contacter sur WhatsApp
+        </a>
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © <span id="yearNow"></span> Christ Exaucé NGOULOU — Portfolio.
+</footer>
+
+<script>
+  document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+  function toggleMenu(){
+    const menu = document.getElementById("mobileMenu");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+  }
+</script>
+
+</body>
+</html>
